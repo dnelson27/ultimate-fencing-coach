@@ -1,6 +1,6 @@
 const CURSOR_CONFIG = {
     colors: ["#38bdf8", "#f472b6", "#facc15", "#4ade80", "#a78bfa", "#fb923c"],
-    maxSparkles: 60,
+    maxSparkles: 100,
     throttleMs: 28,
     sizeBase: 6,
     sizeRange: 8,
