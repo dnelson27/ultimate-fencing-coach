@@ -1,12 +1,23 @@
+const LETTERS_CONFIG = {
+    hueCircleDegrees: 360,
+    hueJitterFactor: 0.4,
+    randomCenterOffset: 0.5,
+    saturationBase: 78,
+    saturationRange: 18,
+    lightnessBase: 58,
+    lightnessRange: 12,
+    ambientUpdateIntervalMs: 200
+};
+
 function generateRandomPalette(count) {
-    const startHue = Math.random() * 360;
-    const step = 360 / count;
+    const startHue = Math.random() * LETTERS_CONFIG.hueCircleDegrees;
+    const step = LETTERS_CONFIG.hueCircleDegrees / count;
 
     return Array.from({ length: count }, (_, i) => {
-        const jitter = (Math.random() - 0.5) * (step * 0.4);
-        const hue = Math.round((startHue + i * step + jitter + 360) % 360);
-        const saturation = Math.round(78 + Math.random() * 18);
-        const lightness = Math.round(58 + Math.random() * 12);
+        const jitter = (Math.random() - LETTERS_CONFIG.randomCenterOffset) * (step * LETTERS_CONFIG.hueJitterFactor);
+        const hue = Math.round((startHue + i * step + jitter + LETTERS_CONFIG.hueCircleDegrees) % LETTERS_CONFIG.hueCircleDegrees);
+        const saturation = Math.round(LETTERS_CONFIG.saturationBase + Math.random() * LETTERS_CONFIG.saturationRange);
+        const lightness = Math.round(LETTERS_CONFIG.lightnessBase + Math.random() * LETTERS_CONFIG.lightnessRange);
 
         return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
     });
@@ -69,5 +80,5 @@ function generateRandomPalette(count) {
     }
 
     tickAmbientColors();
-    window.setInterval(tickAmbientColors, 200);
+    window.setInterval(tickAmbientColors, LETTERS_CONFIG.ambientUpdateIntervalMs);
 })();
