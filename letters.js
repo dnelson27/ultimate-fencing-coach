@@ -1,12 +1,12 @@
 const LETTERS_CONFIG = {
-    hueCircleDegrees: 360,
-    hueJitterFactor: 0.4,
-    randomCenterOffset: 0.5,
-    saturationBase: 78,
-    saturationRange: 18,
-    lightnessBase: 58,
-    lightnessRange: 12,
-    ambientUpdateIntervalMs: 200
+    hueCircleDegrees: 360, // full hue circle in degrees
+    hueJitterFactor: 0.4, // amount of hue jitter relative to palette spacing
+    randomCenterOffset: 0.5, // centers the random jitter around zero
+    saturationBase: 78, // base saturation percentage
+    saturationRange: 18, // random saturation variation
+    lightnessBase: 58, // base lightness percentage
+    lightnessRange: 12, // random lightness variation
+    ambientUpdateIntervalMs: 200 // ambient color refresh interval in milliseconds
 };
 
 function generateRandomPalette(count) {

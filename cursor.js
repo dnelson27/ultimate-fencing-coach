@@ -1,15 +1,15 @@
 const CURSOR_CONFIG = {
-    colors: ["#38bdf8", "#f472b6", "#facc15", "#4ade80", "#a78bfa", "#fb923c"],
-    maxSparkles: 100,
-    throttleMs: 28,
-    sizeBase: 6,
-    sizeRange: 8,
-    fullCircleRadians: Math.PI * 2,
-    distanceBase: 14,
-    distanceRange: 28,
-    verticalDrift: 12,
-    durationBase: 450,
-    durationRange: 350
+    colors: ["#ff0000", "#ffa600", "#facc15", "#4ade80", "#001eff", "#590095", "#ff0095"], // sparkle color palette, just a rainbow
+    maxSparkles: 60, // maximum number of active sparkles
+    throttleMs: 28, // minimum time between sparkle creation in milliseconds
+    sizeBase: 6, // base sparkle size in pixels
+    sizeRange: 8, // random sparkle size variation in pixels
+    fullCircleRadians: Math.PI * 2, // full circle in radians
+    distanceBase: 14, // base travel distance in pixels
+    distanceRange: 28, // random travel distance variation in pixels
+    verticalDrift: 12, // extra downward movement in pixels
+    durationBase: 450, // base animation duration in milliseconds
+    durationRange: 350 // random animation duration variation in milliseconds
 };
 
 (() => {
