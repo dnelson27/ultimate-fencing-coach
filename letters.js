@@ -3,10 +3,10 @@ function generateRandomPalette(count) {
     const step = 360 / count;
 
     return Array.from({ length: count }, (_, i) => {
-        const jitter = (Math.random() - 0.5) * (step * 0.4); // Slight randomness without clumping
+        const jitter = (Math.random() - 0.5) * (step * 0.4);
         const hue = Math.round((startHue + i * step + jitter + 360) % 360);
-        const saturation = Math.round(78 + Math.random() * 18); // 78%–96%
-        const lightness = Math.round(58 + Math.random() * 12);  // 58%–70% (pops on #0b0f19)
+        const saturation = Math.round(78 + Math.random() * 18);
+        const lightness = Math.round(58 + Math.random() * 12);
 
         return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
     });
@@ -25,11 +25,10 @@ function generateRandomPalette(count) {
 
     [...word].forEach((char, index) => {
         const span = document.createElement("span");
-        const color = palette[index % palette.length];
 
         span.className = "letter";
         span.textContent = char === " " ? "\u00A0" : char;
-        span.style.setProperty("--highlight", color);
+        span.style.setProperty("--highlight", palette[index]);
         span.setAttribute("aria-hidden", "true");
         span.tabIndex = 0;
 
