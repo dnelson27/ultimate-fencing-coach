@@ -1,3 +1,6 @@
+const maxFloaterSize = 95;
+const minFloaterSize = 10;
+
 function randomHexColor({ saturation, lightness } = {}) {
     const hue = Math.floor(Math.random() * 360);
     const s = saturation / 100;
@@ -18,7 +21,6 @@ function randomHexColor({ saturation, lightness } = {}) {
 (async () => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const containerId = "tsparticles";
-    const fallbackFontClass = "font-display";
 
     function randomPalette(count, options) {
         return Array.from({ length: count }, () => randomHexColor(options));
@@ -26,27 +28,13 @@ function randomHexColor({ saturation, lightness } = {}) {
 
     function getMainFontSpec() {
         const mainEl = document.querySelector("main");
-        let target = mainEl;
-        let styles = target ? getComputedStyle(target) : null;
-
-        if (!styles?.fontFamily) {
-            const probe = document.createElement("span");
-            probe.className = fallbackFontClass;
-            probe.textContent = "A";
-            probe.style.position = "fixed";
-            probe.style.visibility = "hidden";
-            probe.style.pointerEvents = "none";
-            (mainEl || document.body).appendChild(probe);
-
-            styles = getComputedStyle(probe);
-            probe.remove();
-        }
+        const styles = mainEl ? getComputedStyle(mainEl) : null;
 
         return {
-            fontFamily: styles.fontFamily || "system-ui, sans-serif",
-            fontWeight: styles.fontWeight || "700",
-            fontStyle: styles.fontStyle === "normal" ? "normal" : styles.fontStyle,
-            color: styles.color || "#e2e8f0"
+            fontFamily: styles?.fontFamily || "system-ui, sans-serif",
+            fontWeight: styles?.fontWeight || "700",
+            fontStyle: styles?.fontStyle || "normal",
+            color: styles?.color || "#e2e8f0"
         };
     }
 
@@ -58,14 +46,11 @@ function randomHexColor({ saturation, lightness } = {}) {
 
         measureCtx.font = fontString;
         const metrics = measureCtx.measureText(text);
-        const measuredWidth = Math.ceil(
-            metrics.width || (metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight) || fontSize * 3
-        );
+        const measuredWidth = Math.ceil(metrics.width || fontSize * 3);
 
-        const padX = Math.round(fontSize * 0.25);
-        const padY = Math.round(fontSize * 0.25);
-        const width = Math.max(fontSize, measuredWidth + padX * 2);
-        const height = Math.round(fontSize * 1.15 + padY * 2);
+        const pad = Math.round(fontSize * 0.25);
+        const width = Math.max(fontSize, measuredWidth + pad * 2);
+        const height = Math.round(fontSize * 1.15 + pad * 2);
 
         const canvas = document.createElement("canvas");
         canvas.width = Math.round(width * scale);
@@ -88,18 +73,19 @@ function randomHexColor({ saturation, lightness } = {}) {
     }
 
     const wordEl = document.getElementById("wordmark");
-    const word = (wordEl?.dataset.word || wordEl?.textContent.trim()) || "footwork";
+    const word = wordEl?.dataset.word || wordEl?.textContent?.trim() || "footwork";
 
-    if ("fonts" in document && document.fonts?.ready) {
+    if (document.fonts?.ready) {
         await document.fonts.ready;
     }
 
     const fontSpec = getMainFontSpec();
 
     const initialColors = randomPalette(8, { saturation: 55, lightness: 76 });
-    const interactionColors = randomPalette(6, { saturation: 92, lightness: 64 });
 
-    const wordImages = initialColors.map((color) => wordToCanvasImage(word, fontSpec, color, 96));
+    const wordImages = initialColors.map((color) =>
+        wordToCanvasImage(word, fontSpec, color, 96)
+    );
 
     const interactivity = {
         detectsOn: "window",
@@ -123,7 +109,7 @@ function randomHexColor({ saturation, lightness } = {}) {
                 distance: 150,
                 duration: 0.6,
                 mix: true,
-                color: interactionColors
+                size: maxFloaterSize * 2
             },
             push: {
                 quantity: 4
@@ -156,7 +142,7 @@ function randomHexColor({ saturation, lightness } = {}) {
                 enable: !reducedMotion,
                 speed: { min: 1, max: 5 },
                 sync: false,
-                decay: 0.04 // damps angular speed over time if supported in your v4 build
+                decay: 0.04
             }
         },
         shape: {
@@ -166,7 +152,7 @@ function randomHexColor({ saturation, lightness } = {}) {
             }
         },
         size: {
-            value: { min: 10, max: 100 }
+            value: { min: minFloaterSize, max: maxFloaterSize }
         }
     };
 
